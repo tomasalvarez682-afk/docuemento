@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentación Sistema Integral de Ventas</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm;
+    }
+    body {
+      background-color: #201E1E;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 2cm;
+    }
+    h1, h2, h3 {
+      color: #D15313;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      margin-top: 2rem;
+      border-bottom: 2px solid #D15313;
+      padding-bottom: 0.3rem;
+      page-break-before: always;
+    }
+    p, li, td {
+      font-size: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    th, td {
+      border: 1px solid #555;
+      padding: 0.6rem;
+      text-align: left;
+    }
+    th {
+      background-color: #2b2929;
+      color: #D15313;
+    }
+    .mockup-space {
+      width: 100%;
+      height: 350px;
+      border: 3px dashed #D15313;
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #D15313;
+      font-size: 1.4rem;
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+    }
+    .button-container {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    button {
+      background-color: #D15313;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #e96a2b;
+    }
+
+    @media print {
+      .button-container { display: none; }
+      body { margin: 0; padding: 2cm; }
+      h2 { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💡 Sistema Integral de Ventas para Tienda de Baterías y Productos Automotrices</h1>
+
+  <h2>1. OBJETIVO GENERAL</h2>
+  <p>Crear un sistema integral de ventas para una tienda que vende baterías y productos automotrices, con una web comercial que diferencie el flujo de compra para clientes mayoristas y minoristas, conectada con WhatsApp, n8n y AppSheet para automatizar la recopilación de datos y el marketing.</p>
+
+  <h2>2. PÚBLICOS OBJETIVO</h2>
+  <table>
+    <tr>
+      <th>Tipo de Cliente</th>
+      <th>Ejemplo</th>
+      <th>Canal de Venta</th>
+      <th>Cierre</th>
+      <th>Objetivo</th>
+    </tr>
+    <tr>
+      <td>Mayorista</td>
+      <td>Lubricentros, talleres mecánicos</td>
+      <td>Web + WhatsApp</td>
+      <td>Por WhatsApp (humano o automatizado)</td>
+      <td>Relación y fidelización</td>
+    </tr>
+    <tr>
+      <td>Minorista</td>
+      <td>Automovilistas, clientes finales</td>
+      <td>Web</td>
+      <td>Compra directa online</td>
+      <td>Venta rápida y automatizada</td>
+    </tr>
+  </table>
+
+  <h2>3. ESTRUCTURA DEL SISTEMA</h2>
+  <h3>A. Página Web Principal</h3>
+  <p><strong>Objetivo:</strong> Mostrar los productos y dirigir al tipo de venta correcto.</p>
+  <ul>
+    <li><strong>Inicio:</strong> breve presentación y promociones destacadas.</li>
+    <li><strong>Catálogo de productos:</strong> con filtros (tipo, marca, uso, etc.) y dos botones por producto:
+      <ul>
+        <li>🧾 “Comprar minorista” → carrito de compras integrado.</li>
+        <li>💬 “Consultar precio mayorista” → abre chat de WhatsApp.</li>
+      </ul>
+    </li>
+    <li><strong>Mayoristas:</strong> formulario con campos (nombre, empresa, email, teléfono, rubro, ciudad) conectado a n8n.</li>
+    <li><strong>Nosotros / Contacto:</strong> información de la empresa.</li>
+    <li><strong>Blog o consejos automotrices:</strong> útil para SEO.</li>
+  </ul>
+
+  <h3>B. Flujos de Venta</h3>
+  <p><strong>🔹 Venta minorista (automática)</strong></p>
+  <ul>
+    <li>Cliente entra al sitio, elige productos, paga online.</li>
+    <li>El pedido se guarda en la base de datos.</li>
+    <li>Envío de confirmación por correo o WhatsApp.</li>
+    <li>Posventa automatizada mediante n8n.</li>
+  </ul>
+  <p><strong>🔹 Venta mayorista (personalizada)</strong></p>
+  <ul>
+    <li>Cliente selecciona productos y consulta precios vía WhatsApp.</li>
+    <li>Mensaje prearmado: “Hola, soy [nombre] de [empresa], estoy interesado en precios mayoristas de [producto].”</li>
+    <li>n8n intercepta la conversación, extrae los datos y los guarda automáticamente.</li>
+    <li>Los contactos se clasifican para futuras campañas.</li>
+  </ul>
+
+  <h2>4. AUTOMATIZACIÓN CON n8n</h2>
+  <p><strong>n8n</strong> actúa como cerebro de las integraciones. Flujos principales:</p>
+  <ul>
+    <li>Formulario web (mayorista) → recopila datos → guarda en base + envía correo de bienvenida.</li>
+    <li>WhatsApp conectado (por API o Twilio/360Dialog) → detecta palabras clave → clasifica y guarda.</li>
+    <li>Campañas automatizadas: segmentación por tipo de cliente y envíos personalizados.</li>
+  </ul>
+
+  <h2>5. SISTEMA EN APPSHEET (versión gratuita)</h2>
+  <p><strong>Objetivo:</strong> Crear un panel interno simple para gestionar los contactos y seguimiento comercial.</p>
+  <ul>
+    <li>Ver nuevos contactos mayoristas.</li>
+    <li>Clasificarlos por rubro, zona y frecuencia.</li>
+    <li>Registrar manualmente nuevos contactos.</li>
+    <li>Exportar listas para campañas.</li>
+  </ul>
+
+  <p><strong>Tablas sugeridas:</strong></p>
+  <ul>
+    <li>🧑‍💼 <em>Clientes_Potenciales</em>: nombre, empresa, email, teléfono, tipo, zona, fecha de contacto.</li>
+    <li>🛠️ <em>Productos_Interesados</em>: relación con cliente potencial.</li>
+    <li>🧾 <em>Historial_Contactos</em>: registro de seguimiento comercial.</li>
+  </ul>
+
+  <h2>6. ESTRATEGIA DE CAPTURA DE CORREOS</h2>
+  <p>En la web se sugiere mostrar un banner o pop-up del tipo:</p>
+  <p>“📘 Descargá gratis nuestra guía de mantenimiento para baterías y autos, y accedé a descuentos exclusivos.”</p>
+  <p>El visitante deja su email y tipo de cliente, y n8n lo envía a AppSheet y lo suscribe a una lista de mailing.</p>
+
+  <h2>7. HERRAMIENTAS RECOMENDADAS</h2>
+  <table>
+    <tr><th>Necesidad</th><th>Herramienta</th></tr>
+    <tr><td>Web</td><td>Framer / Webflow / WordPress / Next.js</td></tr>
+    <tr><td>Carrito minorista</td><td>WooCommerce o integración con Mercado Pago</td></tr>
+    <tr><td>WhatsApp API</td><td>360Dialog / Twilio / WATI</td></tr>
+    <tr><td>Automatización</td><td>n8n (self-hosted o n8n.io)</td></tr>
+    <tr><td>CRM básico</td><td>AppSheet (gratuito)</td></tr>
+    <tr><td>Mailing</td><td>MailerLite / Brevo / Sendinblue</td></tr>
+  </table>
+
+  <h2>8. FUTURAS MEJORAS</h2>
+  <ul>
+    <li>Dashboard de ventas conectado a AppSheet.</li>
+    <li>Chatbot de WhatsApp con IA para consultas de stock o precios.</li>
+    <li>Sistema de fidelización con cupones o puntos.</li>
+    <li>App móvil para vendedores (creada en AppSheet).</li>
+  </ul>
+
+  <div class="button-container">
+    <button onclick="window.print()">⬇️ Descargar como PDF</button>
+  </div>
+
+</body>
+</html>
